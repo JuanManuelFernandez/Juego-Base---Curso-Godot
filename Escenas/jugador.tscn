@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://bkou00fa0qm6j"]
+
+[ext_resource type="Script" uid="uid://dvuuuohfhr0uc" path="res://Escenas/jugador2.gd" id="1_pd7u1"]
+[ext_resource type="Texture2D" uid="uid://dic86sa677hb5" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/angel_idle_anim_f0.png" id="2_wkbbf"]
+[ext_resource type="Texture2D" uid="uid://dhobf40wef5jc" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/angel_idle_anim_f1.png" id="3_u4ymj"]
+[ext_resource type="Texture2D" uid="uid://dacmc0kr4vxvq" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/angel_idle_anim_f2.png" id="4_3doo3"]
+[ext_resource type="Texture2D" uid="uid://cygdv21lab1so" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/angel_idle_anim_f3.png" id="5_pjyyr"]
+[ext_resource type="Texture2D" uid="uid://c4bcwkhu62rmf" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/angel_run_anim_f0.png" id="6_fnc7j"]
+[ext_resource type="Texture2D" uid="uid://c3kljmal2qpll" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/angel_run_anim_f1.png" id="7_lkbdx"]
+[ext_resource type="Texture2D" uid="uid://cwewcog8mhytk" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/angel_run_anim_f2.png" id="8_tg0k3"]
+[ext_resource type="Texture2D" uid="uid://cu1kyxpmk28ww" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/angel_run_anim_f3.png" id="9_srao3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwot4"]
+size = Vector2(15, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ut6g8"]
+radius = 3.472639
+
+[sub_resource type="LabelSettings" id="LabelSettings_pd7u1"]
+font_size = 31
+
+[sub_resource type="LabelSettings" id="LabelSettings_ewkf5"]
+font_size = 31
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kwot4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wkbbf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u4ymj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3doo3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_pjyyr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_fnc7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_lkbdx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tg0k3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_srao3")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
+
+[node name="jugador" type="CharacterBody2D" unique_id=598803280]
+position = Vector2(-1, -3)
+slide_on_ceiling = false
+script = ExtResource("1_pd7u1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=299527785]
+position = Vector2(0.5, 2)
+shape = SubResource("RectangleShape2D_kwot4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=78861567]
+position = Vector2(0, -15.999999)
+scale = Vector2(5.44, 3.968976)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1736679582]
+position = Vector2(0.18382353, 4.535175)
+scale = Vector2(0.6881527, 0.9644172)
+shape = SubResource("CircleShape2D_ut6g8")
+
+[node name="Timer" type="Timer" parent="." unique_id=825520652]
+wait_time = 0.25
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1145080813]
+zoom = Vector2(4, 4)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=488713065]
+
+[node name="vida" type="Label" parent="CanvasLayer" unique_id=475425772]
+offset_left = 1036.0
+offset_top = 1.0
+offset_right = 1150.0
+offset_bottom = 92.0
+text = "vida: 20
+"
+label_settings = SubResource("LabelSettings_pd7u1")
+
+[node name="puntaje" type="Label" parent="CanvasLayer" unique_id=177414438]
+offset_left = 868.0
+offset_top = 2.0
+offset_right = 1007.0
+offset_bottom = 46.0
+text = "puntos: 0"
+label_settings = SubResource("LabelSettings_ewkf5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1983701481]
+sprite_frames = SubResource("SpriteFrames_kwot4")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

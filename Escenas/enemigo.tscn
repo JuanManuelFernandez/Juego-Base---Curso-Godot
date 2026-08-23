@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bn0rfj8ca18dp"]
+
+[ext_resource type="Script" uid="uid://b17q3sln6k7xq" path="res://Scripts/enemigo.gd" id="1_24lda"]
+[ext_resource type="Texture2D" uid="uid://7mej8rrnwkm1" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/big_zombie_idle_anim_f0.png" id="2_3njuh"]
+[ext_resource type="Texture2D" uid="uid://gdeodta5bw8a" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/big_zombie_idle_anim_f1.png" id="3_sdh0h"]
+[ext_resource type="Texture2D" uid="uid://cdidovgs1w0ib" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/big_zombie_idle_anim_f2.png" id="4_rsvt3"]
+[ext_resource type="Texture2D" uid="uid://sbgt8kkaghvp" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/big_zombie_idle_anim_f3.png" id="5_18kpl"]
+[ext_resource type="Texture2D" uid="uid://04u5u2bbpctv" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/big_zombie_run_anim_f0.png" id="6_b06h7"]
+[ext_resource type="Texture2D" uid="uid://c2mqns1nqxm0l" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/big_zombie_run_anim_f1.png" id="7_dstf6"]
+[ext_resource type="Texture2D" uid="uid://do135elkuoqkn" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/big_zombie_run_anim_f2.png" id="8_5jy3g"]
+[ext_resource type="Texture2D" uid="uid://brk61v05he5wh" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/big_zombie_run_anim_f3.png" id="9_8xbcb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwot4"]
+size = Vector2(21, 29)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kwot4"]
+radius = 23.021729
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kwot4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3njuh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_sdh0h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rsvt3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_18kpl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_b06h7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_dstf6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_5jy3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_8xbcb")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
+
+[node name="enemigo" type="CharacterBody2D" unique_id=1113600443 groups=["enemigos"]]
+script = ExtResource("1_24lda")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=657060132]
+position = Vector2(0.5, 4.5)
+shape = SubResource("RectangleShape2D_kwot4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1368268268]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=285226786]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_kwot4")
+
+[node name="Timer" type="Timer" parent="." unique_id=21678241]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=625882796]
+sprite_frames = SubResource("SpriteFrames_kwot4")
+animation = &"run"
+frame_progress = 0.17667101
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
